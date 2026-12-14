@@ -47,7 +47,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       // La logique pure ; l'interface est couverte par les tests e2e (e2e/).
-      include: ["src/lib.ts", "src/storage.ts", "src/api.ts", "src/pwa.ts"],
+      include: ["src/lib.ts", "src/storage.ts", "src/api.ts", "src/pwa.ts", "src/share.ts"],
       thresholds: { lines: 100, branches: 100, functions: 100, statements: 100 },
     },
   },

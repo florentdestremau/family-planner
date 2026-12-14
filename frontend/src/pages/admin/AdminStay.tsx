@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import CoverCard from "../../components/CoverCard";
 import PlaceCard from "../../components/PlaceCard";
+import ShareButton from "../../components/ShareButton";
 import { CopyButton, Toggle } from "../../components/ui";
 import { MEALS, MOMENT_LABEL, oneOf } from "../../lib";
+import { staySharePayload } from "../../share";
 import { useStay } from "../../stay";
 import { toast } from "../../toast";
 
@@ -43,15 +45,19 @@ export default function AdminStay() {
             <div className="small muted">Lien famille — à envoyer à tout le monde</div>
             <code>{publicLink}</code>
           </div>
-          <CopyButton text={publicLink} />
+          <div className="share-actions">
+            <ShareButton payload={staySharePayload(snap.stay, origin)} label="Partager le lien famille" />
+            <CopyButton text={publicLink} />
+          </div>
         </div>
         <div className="share">
           <div>
-            <div className="small muted">Lien organisateur — à ne partager qu'avec les co-organisateurs</div>
+            <div className="small muted">Lien organisateur — donne tous les droits, à ne pas diffuser</div>
             <code className="secret">{adminLink}</code>
           </div>
           <CopyButton text={adminLink} />
         </div>
+        <p className="hint">Le lien famille suffit pour inviter tout le monde ; le lien organisateur ouvre la configuration du séjour.</p>
       </section>
 
       <section className="card">

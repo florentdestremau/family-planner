@@ -4,7 +4,9 @@ import { Link, NavLink, Outlet, useParams } from "react-router";
 import { ApiError } from "../api";
 import AssistantFab from "../components/Assistant";
 import { InstallButton, OfflineBanner, useOnline } from "../components/Pwa";
+import ShareButton from "../components/ShareButton";
 import { rangeLabel } from "../lib";
+import { staySharePayload } from "../share";
 import { StayProvider, useSnapshot, useStay } from "../stay";
 import { ThemeToggle } from "../theme";
 
@@ -78,6 +80,7 @@ function Shell({ savedAt, failed }: { savedAt: number; failed: boolean }) {
           </div>
           <div className="topbar-actions">
             <InstallButton compact />
+            <ShareButton compact payload={staySharePayload(snap.stay, window.location.origin)} />
             <ThemeToggle />
             {me && (
               <button type="button" className="who" onClick={() => setMe(null)} title="Changer de personne">

@@ -1388,6 +1388,67 @@ details .chips {
 .share code.secret:hover {
   filter: none;
 }
+.share-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.share-btn-compact {
+  height: 40px;
+  padding: 0 0.8rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+.share-btn-compact:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+.share-btn-compact:active {
+  transform: scale(0.95);
+}
+.share-icon {
+  flex-shrink: 0;
+}
+.share-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(20, 12, 6, 0.45);
+}
+.share-dialog {
+  width: min(34rem, 100%);
+}
+.share-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.9rem 0 1rem;
+  font-weight: 700;
+}
+.share-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
 
 .stats {
   display: grid;
@@ -1901,6 +1962,21 @@ body:has(.update-prompt) .install-nudge {
 /* --- Mobile ------------------------------------------------------------- */
 
 @media (max-width: 640px) {
+  .share-btn-compact {
+    width: 40px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .share-btn-compact .share-label {
+    display: none;
+  }
+  .share {
+    flex-wrap: wrap;
+  }
+  .share-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
   .who-name {
     display: none;
   }
